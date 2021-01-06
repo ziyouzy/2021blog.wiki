@@ -52,6 +52,19 @@
 
     5.可修改字体：
     最近比较喜欢zai_Olivetti-UnderwoodStudio21Typewriter.ttf
+    具体步骤如下:
+    >拿到字体后可放到~/download文件夹
+    >sudo cp -r /home/UsrName/Download/Font /usr/share/fonts/   #将字体文件夹全部复制到/usr/share/fonts/目录下
+    >在终端中依次输入以下三条命令：
+    sudo mkfontscale
+    sudo mkfontdir
+    sudo fc-cache -fv
+    之后是这篇文章：
+    https://blog.csdn.net/qq_30115765/article/details/52623935（贼省事）
+    >打开终端->终端工具栏
+    >Edit->Perferences->Profiles
+    >把系统默认的Clone
+    >点击Clone下方的Edit->Custom font就能修改了
 
     6.如有特殊需要则配置vm的虚拟网络模式(NAT之类的)，不过似乎NAT模式最靠谱
     7.完成了vm的网络配置后再去设置ubuntu宿主机系统的网络配置(固定ip或dhcp)
