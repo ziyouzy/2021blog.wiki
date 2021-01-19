@@ -1,0 +1,1 @@
+### 已确认再最初纯净的ubuntu系统上直接执行build essential完全正常，真的是源的问题
