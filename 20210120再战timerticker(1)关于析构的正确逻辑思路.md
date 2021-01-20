@@ -51,6 +51,17 @@ ticker的功能性方法只有Stop（）这一个，不像timer那样同时有Re
 但是Stop的特性和timer是不一样，ticker的Stop()没有返回值  
 因此也就是说，ticker的使用方式是比较简单的  
 并不需要判断关闭时他是否未超时，或者说，他永远是未超时的状态，因为一个时间周期结束后就会立刻进入下个时间周期了  
-不过在析构时管道的排空依然是必须的，都是为了安全着想
-***
+~~不过在析构时管道的排空依然是必须的，都是为了安全着想~~  
+其实不然，对于timer来说，需要确保到期后的管道内数据必须被主逻辑读取  
+主逻辑读取的本质其实是出发case分支，进行分支下的操作，不能在这些操作还没执行前就将整体析构，否则会造成逻辑丢失的，因此应该是这样的顺序:
+    1.timer.Stop判断是到期前还是到期后:
+        a.未到期则执行if len(timer1.C)>0 { <-timer1.C }，丢弃“那一瞬间”的数据，这才符合逻辑
+        b.已到期则执行if len(timer1.C)>0 { time.Sleep(time.Second) },让主逻辑完成未完成的case，这才符合逻辑
+        因为所谓的符合逻辑，核心在于Stop的那一瞬间之前未完成操作都必须有个结果，而之后即使有结果也不能留
+    2.ticker.Stop没有判断是否到期的逻辑，因为他永远都是未到期的状态:
+        only.未到期则执行if len(timer1.C)>0 { <-timer1.C }，丢弃“那一瞬间”的数据，这才符合逻辑  
+### 同样无法进行close(ticker1.C)的操作，同样编译不过去
+ticker1 :=time.NewTicker(time.Second * 5)  
+close(ticker1.C)  
+#invalid operation: close(ticker1.C) (cannot close receive-only channel)
 
