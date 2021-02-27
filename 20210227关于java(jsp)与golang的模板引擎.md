@@ -1,10 +1,10 @@
 ### 首先来体会一下两句模板引擎究竟扮演何种角色的介绍：  
-https://www.jianshu.com/p/0119167319a3：  
+https://www.jianshu.com/p/0119167319a3  
 
     模板引擎是为了解决用户界面（显示）与业务数据（内容）分离而产生的
 
 
-https://studygolang.com/articles/23217?fr=sidebar：  
+https://studygolang.com/articles/23217?fr=sidebar    
 
     模板语言，在前后端分离的时代，大概可以归类到上古时代的技术了。不过前后端分离并不是银弹(而且也只是 把模板从后端移到前端而已)
 
