@@ -3,9 +3,9 @@ https://blog.csdn.net/th_num/article/details/84289630?utm_term=github%E6%B7%BB%E
 1.获取commit：
 git log --pretty=format:"%h %s" --graph
 
-2 . 给指定的commit打Tag：
-git tag -a v3.1.0 9caa751 -m “v3.1.0-android版本”
-git tag -a v3.2.0 9caa752 -m “v3.2.0-android版本”
+2 . 给指定的commit打Tag：  
+git tag -a v3.1.0 9caa751 -m “v3.1.0-android版本”  
+git tag -a v3.2.0 9caa752 -m “v3.2.0-android版本”  
 
 3 . 提交tags：git push origin --tags# 将本地所有Tag一次性提交到git服务器
 ***
