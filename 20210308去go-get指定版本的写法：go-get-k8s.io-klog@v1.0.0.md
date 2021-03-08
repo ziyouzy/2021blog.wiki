@@ -1,0 +1,1 @@
+go get k8s.io/klog@v1.0.0
