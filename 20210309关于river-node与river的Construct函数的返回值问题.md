@@ -5,5 +5,5 @@ river-node的News管道是通过和Raws以及其他类型的管道一起经由co
 然而对于river，则并不需要确保Construct方法返回值的统一性，如下返回方式均可：  
 1. p.Construct()//无返回值
 2. p.Construct() (Fin_1 chan []byte)
-3. p.Construct() (Fin_1 chan []byte,Fin_2 chan string)
+3. p.Construct() (Fin_1 chan []byte,Fin_2 chan string)  
 因为各个river已经是程序的最外层，目前看来不用再去实现某个接口完成更高层的需求
