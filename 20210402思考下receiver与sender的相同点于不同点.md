@@ -21,4 +21,6 @@
 **一个receiver必须有且只有一个net.Conn作为数据源，而receiver则必须有且只有一个net.Conn作为数据末端**
 **同时对于receiver来说，根据实际需求可以存在多个管道形式的数据末端，而对于receiver来说则可以存在多个管道形式的数据源**
 **但是为了逻辑的清晰应该尽量避免这种情况的发生，这种设计模式已经可以解决大部分问题了**  
-ps：对于receiver中的数据变为events或errors是否为“多个管道形式的数据末端”的体现，答案是否定的，因为sender中的数据也会随时变为events或errors，这其实是Events模块功能机制在receiver与sender乃至整个系统中的体现
+ps：对于receiver中的数据变为events或errors是否为“多个管道形式的数据末端”的体现，答案是否定的，因为sender中的数据也会随时变为events或errors，这其实是Events模块功能机制在receiver与sender乃至整个系统中的体现  
+
+**ps2：到了后期，可能会需要设计door的逻辑，比如获取发送开门指令后usrio808设备所做的反馈字节序列，那么这个序列同样会使用这个fromusrio808的receiver接收，这个数据会“混在”其他各个传感器的数据中，到时就需要把他分离出来，设计对应的管道流动分支，最终与door对接，而不再是与某个toflutter的sender对接了，所以你瞧，fromusrio808的receiver早晚会存在多个管道形式的数据末端的**
