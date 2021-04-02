@@ -20,3 +20,5 @@
 嗯，这个规矩至此已经定下来了，总结一下：  
 **一个receiver必须有且只有一个net.Conn作为数据源，而receiver则必须有且只有一个net.Conn作为数据末端**
 **同时对于receiver来说，根据实际需求可以存在多个管道形式的数据末端，而对于receiver来说则可以存在多个管道形式的数据源**
+**但是为了逻辑的清晰应该尽量避免这种情况的发生，这种设计模式已经可以解决大部分问题了**  
+ps：对于receiver中的数据变为events或errors是否为“多个管道形式的数据末端”的体现，答案是否定的，因为sender中的数据也会随时变为events或errors，这其实是Events模块功能机制在receiver与sender乃至整个系统中的体现
