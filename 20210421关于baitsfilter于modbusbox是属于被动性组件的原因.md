@@ -47,4 +47,5 @@ modbusbox逻辑也是一种触发逻辑，从执行开始到结束大概会花�
     4.error模式，如果是不属于自身river的baits转化为(交给)errors
 
 或许会担心如果我想同时使用newChan于event两个模式怎么办，是否需要实现“newChan|event”这样的组合功能？答案是不  
-正确的解决方法是，让这个river拥有两个baitsfilter模块，一个模式为newChan，一个为event，并在river内部实现他们的相互连接
+正确的解决方法是，让这个river拥有两个baitsfilter模块，一个模式为newChan，一个为event，并在river内部实现他们的相互连接  
+**ps：之前所设计的eventfliter同样是这种使用技巧**
