@@ -1,0 +1,2 @@
+注意，river层的无论是event还是error，在很多情况下就都可能需要告诉给前端用户了
+这是与river-node层最大的不同，river—node层只需告诉程序员自己
