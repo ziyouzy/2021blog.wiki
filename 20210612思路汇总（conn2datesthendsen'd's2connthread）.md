@@ -19,3 +19,26 @@ conn2datesthread：
     https://blog.csdn.net/qq_35976351/article/details/81986496
 
 **这个文章贼棒！**
+*** 
+  **这个例子就是最好的答案**
+  闭包作为函数返回值
+  匿名函数作为返回值，不如理解理解为闭包作为函数的返回值，如下代码：
+
+    func Increase() func() int {
+	n := 0
+	return func() int {
+		n++
+		return n
+	}
+    }
+
+    func main() {
+	in := Increase()
+	fmt.Println(in())
+	fmt.Println(in())
+    }
+    /*
+    输出：
+    1
+    2
+    */
